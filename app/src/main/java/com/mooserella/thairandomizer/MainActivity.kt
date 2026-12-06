@@ -183,9 +183,13 @@ class MainActivity : Activity() {
         revRow.addView(rev, LinearLayout.LayoutParams(0, -2, 1f))
         revRow.addView(infoButton(
             "Omvänt läge",
-            "Du ser ordets betydelse (t.ex. Kedja) och försöker komma på och rita bokstaven i fältet till höger. Visa svar läser upp bokstaven och visar hur den ser ut, så att du kan jämföra. Gäller även notiserna."
+            "Du ser ordets betydelse (t.ex. Kedja) och försöker komma på och rita bokstaven i fältet till höger. Visa svar läser upp bokstaven och visar hur den ser ut, så att du kan jämföra. Gäller även notiserna och ordträningen (där du ser det svenska ordet först)."
         ))
         col.addView(revRow, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
+
+        col.addView(button("Träna ord med urvalet") {
+            startActivity(Intent(this, WordActivity::class.java))
+        }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
 
         // Pool
         poolTitle = text("", 13f, muted, true)

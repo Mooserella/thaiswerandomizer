@@ -1,0 +1,727 @@
+# Vardagsord för ordträningen i Camla.
+#
+# Format, ett ord per rad:  thai|svenska|vokalnycklar
+#
+# Vokalnycklarna säger vilka av urvalets vokaler som står skrivna i ordet, i den
+# ordning de förekommer, kommaseparerade. Alla konsonanter hittas sedan av sig själva:
+# det som blir kvar när vokaltecken och tonmarkörer (่ ้ ๊ ๋) tagits bort. Ord vars
+# stavelser bara har den osynliga vokalen (t.ex. นม) har tomt fält.
+#
+# Nycklarna är vokalernas id (v01 ... v28). En bokstav efter id:t väljer ett annat
+# skrivsätt av samma vokal:
+#   v01 ะ         v01b ั  (kort a med slutkonsonant: กัน)
+#   v06 ือ        v06b ื  (lång ue med slutkonsonant: ยืน)
+#   v09 เะ        v09b เ็ (kort e: เป็น)
+#   v11 แะ        v11b แ็ (แข็ง)
+#   v15 เาะ       v15b ็  (ก็)
+#   v18 เอ        v18b เิ (เดิน)
+#   v22 ัว        v22b ว  (ว som vokal mellan två konsonanter: สวย, ด้วย, ควร)
+#
+# Kör  python3 tools/check_words.py  efter ändringar, så ser du direkt om något
+# ord inte går ihop.
+
+# Pronomen och frågeord
+ฉัน|jag|v01b
+ผม|jag (man), hår|
+เรา|vi|v26
+คุณ|du (artigt)|v07
+เขา|han, hon, de|v26
+เธอ|hon, du (till vän)|v18
+มัน|den, det|v01b
+ใคร|vem|v25
+อะไร|vad|v01,v24
+ที่ไหน|var|v04,v24
+เมื่อไหร่|när|v21,v24
+ทำไม|varför|v23,v24
+ยังไง|hur|v01b,v24
+เท่าไหร่|hur mycket|v26,v24
+กี่|hur många|v04
+ไหน|vilken, var|v24
+นี่|det här|v04
+นี้|denna|v04
+นั่น|det där|v01b
+นั้น|den där|v01b
+โน่น|där borta|v14
+อันนี้|den här|v01b,v04
+อันนั้น|den där|v01b,v01b
+ที่นี่|här|v04,v04
+ที่นั่น|där|v04,v01b
+ตรงนี้|just här|v04
+
+# Småord
+ที่|som, plats|v04
+และ|och|v11
+หรือ|eller|v06
+แต่|men|v12
+ก็|också, så|v15b
+ไม่|inte|v24
+ใช่|ja, stämmer|v25
+ไม่ใช่|nej, inte|v24,v25
+ได้|få, kunna|v24
+มี|ha, finnas|v04
+เป็น|vara|v09b
+อยู่|bo, vara (på plats)|v08
+จะ|ska|v01
+กำลัง|håller på att|v23,v01b
+ยัง|fortfarande|v01b
+แล้ว|redan, sedan|v12
+ด้วย|också, med|v22b
+กับ|med|v01b
+จาก|från|v02
+ถึง|till, nå|v05
+ใน|i|v25
+บน|på (ovanpå)|
+ใต้|under, söder|v25
+ข้าง|sida, bredvid|v02
+หน้า|ansikte, fram|v02
+หลัง|bakom, efter, rygg|v01b
+ใกล้|nära|v25
+ไกล|långt|v24
+งง|förvirrad (slang)|
+ทาง|väg, riktning|v02
+ซ้าย|vänster|v02
+ขวา|höger|v02
+ตรง|rakt|
+ข้างบน|ovanför|v02
+ข้างล่าง|nedanför|v02,v02
+ข้างนอก|utanför|v02,v16
+ข้างใน|innanför|v02,v25
+ระหว่าง|mellan|v01,v02
+รอบ|runt, varv|v16
+เหนือ|norr, ovanför|v21
+ตะวัน|sol|v01,v01b
+ตะวันออก|öster|v01,v01b,v16
+ตะวันตก|väster|v01,v01b
+นะ|mjukande partikel|v01
+ค่ะ|ja/artigt (kvinna)|v01
+คะ|fråga/artigt (kvinna)|v01
+ครับ|ja/artigt (man)|v01b
+หรอ|är det?, verkligen?|v16
+เหรอ|verkligen?|v18
+ไหม|(ja/nej-fråga)|v24
+ล่ะ|då, och du? (partikel)|v01
+สิ|kom igen (uppmaning)|v03
+เถอะ|kom igen, låt oss|v17
+จัง|så, jättemycket|v01b
+เลย|alls, direkt|v10
+เอง|själv|v10
+อีก|mer, igen|v04
+ต่อ|fortsätta, nästa|v16
+ก่อน|före, först|v16
+แค่|bara|v12
+เพียง|bara, endast|v20
+เท่านั้น|endast|v26,v01b
+เท่า|lika mycket|v26
+ต่าง|olika|v02
+อื่น|annan|v06b
+เช่น|till exempel|v10
+แบบ|typ, sätt|v12
+แบบนี้|såhär|v12,v04
+แบบนั้น|så där|v12,v01b
+อย่าง|slags, sätt|v02
+อย่า|gör inte|v02
+ห้าม|förbjuden, förbjuda|v02
+ถ้า|om|v02
+เมื่อ|när, då|v21
+เพราะ|eftersom|v15
+ตั้งแต่|sedan, från|v01b,v12
+จน|fattig, tills|
+คง|nog, förmodligen|
+คงจะ|antagligen|v01
+อาจ|kanske|v02
+อาจจะ|kanske|v02,v01
+แน่นอน|säkert|v12,v16
+แน่ใจ|säker|v12,v25
+
+# Mängd och sätt
+มาก|mycket|v02
+เยอะ|mycket|v17
+นิดหน่อย|lite|v03,v16
+หน่อย|lite, snälla|v16
+ทั้งหมด|allt, alla|v01b
+ทุก|varje|v07
+ทุกคน|alla|v07
+บาง|några, vissa|v02
+หลาย|flera|v02
+ที่สุด|mest, -ast|v04,v07
+กว่า|mer än|v02
+เหมือน|lik, som|v21
+เหมือนกัน|likadan, också|v21,v01b
+กัน|varandra, tillsammans|v01b
+ด้วยกัน|tillsammans|v22b,v01b
+คนเดียว|ensam|v20
+ตัวเอง|sig själv|v22,v10
+ทั้ง|både, hela|v01b
+กลาง|mitt|v02
+
+# Tal
+หนึ่ง|ett|v05
+สอง|två|v16
+สาม|tre|v02
+สี่|fyra|v04
+ห้า|fem|v02
+หก|sex|
+เจ็ด|sju|v09b
+แปด|åtta|v12
+เก้า|nio|v26
+สิบ|tio|v03
+ร้อย|hundra|v16
+พัน|tusen|v01b
+ล้าน|miljon|v02
+ครั้ง|gång|v01b
+ครั้งแรก|första gången|v01b,v12
+แรก|första|v12
+สุดท้าย|sista|v07,v02
+
+# Tid
+วัน|dag|v01b
+วันนี้|idag|v01b,v04
+เมื่อวาน|igår|v21,v02
+พรุ่งนี้|imorgon|v07,v04
+เช้า|morgon|v26
+เที่ยง|middag, lunch|v20
+บ่าย|eftermiddag|v02
+เย็น|kall, kväll|v09b
+คืน|natt|v06b
+กลางวัน|dagtid|v02,v01b
+กลางคืน|nattetid|v02,v06b
+ตอน|tid på dygnet, när|v16
+ตอนนี้|nu|v16,v04
+เวลา|tid|v10,v02
+โมง|klockslag|v14
+ชั่วโมง|timme|v22,v14
+นาที|minut|v02,v04
+เดือน|månad|v21
+ปี|år|v04
+ปีใหม่|nyår|v04,v25
+วันเกิด|födelsedag|v01b,v18b
+วันหยุด|ledig dag|v01b,v07
+ทุกวัน|varje dag|v07,v01b
+บ่อย|ofta|v16
+เสมอ|alltid|v18
+ตลอด|hela tiden|v16
+ไม่ค่อย|inte så ofta|v24,v16
+เร็ว|snabb|v09b
+ช้า|långsam|v02
+ไว|snabb (informellt)|v24
+เกิด|födas, hända|v18b
+ตาย|dö|v02
+ชีวิต|liv|v04,v03
+
+# Hälsningar och artighet
+สวัสดี|hej|v01b,v04
+ขอบคุณ|tack|v16,v07
+ขอบใจ|tack (informellt)|v16,v25
+ขอโทษ|förlåt|v16,v14
+ไม่เป็นไร|ingen fara|v24,v09b,v24
+ยินดี|glad, varsågod|v03,v04
+ยินดีต้อนรับ|välkommen|v03,v04,v16,v01b
+ลาก่อน|adjö|v02,v16
+ไว้เจอกัน|vi ses|v24,v18,v01b
+โชคดี|lycka till|v14,v04
+ฝันดี|sov gott|v01b,v04
+ที่รัก|älskling|v04,v01b
+เชิญ|varsågod, bjuda in|v18b
+โอเค|ok|v14,v10
+ขอ|be om|v16
+
+# Nekande uttryck
+ไม่รู้|vet inte|v24,v08
+ไม่มี|har inte, finns inte|v24,v04
+ไม่ได้|kan inte, får inte|v24,v24
+ไม่เอา|vill inte ha|v24,v26
+ไม่ชอบ|gillar inte|v24,v16
+ไม่ต้อง|behöver inte|v24,v16
+ไม่เข้าใจ|förstår inte|v24,v26,v25
+ไม่สบาย|må dåligt, sjuk|v24,v02
+
+# Verb
+ไป|gå, åka|v24
+มา|komma|v02
+กิน|äta|v03
+ทาน|äta (artigt)|v02
+ดื่ม|dricka|v06b
+นอน|sova, ligga|v16
+ตื่น|vakna|v06b
+เดิน|gå (promenera)|v18b
+วิ่ง|springa|v03
+นั่ง|sitta|v01b
+ยืน|stå|v06b
+ดู|titta|v08
+มอง|titta (på)|v16
+ฟัง|lyssna|v01b
+พูด|prata|v08
+คุย|prata, snacka|v07
+คุยกัน|prata med varandra|v07,v01b
+บอก|säga, berätta|v16
+เล่า|berätta|v26
+ถาม|fråga|v02
+ตอบ|svara|v16
+อ่าน|läsa|v02
+เขียน|skriva|v20
+เรียน|studera|v20
+สอน|undervisa|v16
+ฝึก|träna, öva|v05
+ทำ|göra|v23
+ทำงาน|arbeta|v23,v02
+ทำอาหาร|laga mat|v23,v02,v02
+ซื้อ|köpa|v06
+ซื้อของ|handla|v06,v16
+ขาย|sälja|v02
+จ่าย|betala|v02
+เอา|ta, vilja ha|v26
+ให้|ge, åt|v25
+รับ|ta emot|v01b
+ส่ง|skicka|
+เปิด|öppna|v18b
+ปิด|stänga|v03
+หา|leta, söka|v02
+เจอ|träffa, hitta|v18
+รู้|veta|v08
+รู้จัก|känna (person)|v08,v01b
+รู้สึก|känna (känsla)|v08,v05
+เข้าใจ|förstå|v26,v25
+คิด|tänka|v03
+คิดถึง|sakna|v03,v05
+ชอบ|gilla|v16
+รัก|älska|v01b
+เกลียด|hata|v20
+อยาก|vilja|v02
+ต้อง|måste|v16
+ต้องการ|behöva, vilja ha|v16,v02
+ควร|borde|v22b
+ลอง|prova|v16
+ช่วย|hjälpa|v22b
+ช่วยด้วย|hjälp!|v22b,v22b
+รอ|vänta|v16
+หยุด|sluta, stanna|v07
+เริ่ม|börja|v18b
+จบ|ta slut|
+เสร็จ|bli klar|v09b
+เล่น|leka, spela|v10
+ร้อง|sjunga, ropa|v16
+ร้องเพลง|sjunga|v16,v10
+ร้องไห้|gråta|v16,v24
+หัวเราะ|skratta|v22,v15
+ยิ้ม|le|v03
+เต้น|dansa|v10
+ว่ายน้ำ|simma|v02,v23
+ขับ|köra|v01b
+ขับรถ|köra bil|v01b
+ขี่|rida, åka (cykel)|v04
+ซัก|tvätta (kläder)|v01b
+ล้าง|diska, skölja|v02
+อาบน้ำ|duscha, bada|v02,v23
+แปรงฟัน|borsta tänderna|v12,v01b
+เปลี่ยน|byta|v20
+ใช้|använda|v25
+ใส่|ha på sig, lägga i|v25
+ถอด|ta av|v16
+เก็บ|samla, spara|v09b
+วาง|lägga|v02
+ถือ|hålla, bära|v06
+หยิบ|plocka upp|v03
+จับ|fånga, hålla i|v01b
+ยก|lyfta|
+ดึง|dra|v05
+ผลัก|knuffa|v01b
+ตัด|klippa, skära|v01b
+ตี|slå|v04
+เตะ|sparka|v09
+โยน|kasta|v14
+ทิ้ง|kasta bort|v03
+กอด|krama|v16
+จูบ|kyssa|v08
+โกหก|ljuga|v14
+ขโมย|stjäla|v14
+ปลูก|plantera, odla|v08
+ตั้ง|ställa, sätta|v01b
+ติด|fastna, sitta fast|v03
+ตาม|följa|v02
+พา|ta med, leda|v02
+นำ|leda|v23
+จอด|parkera|v16
+เลี้ยว|svänga|v20
+ข้าม|korsa, gå över|v02
+เข้า|gå in|v26
+ออก|gå ut|v16
+ขึ้น|gå upp, stiga|v05
+ลง|gå ner|
+ผ่าน|passera|v02
+กลับ|återvända|v01b
+กลับบ้าน|åka hem|v01b,v02
+ถ่ายรูป|ta foto|v02,v08
+โทร|ringa|v14
+เรียก|ropa, kalla|v20
+จอง|boka|v16
+พัก|vila, bo|v01b
+พักผ่อน|vila, koppla av|v01b,v16
+ออกกำลังกาย|träna (motion)|v16,v23,v01b,v02
+ชนะ|vinna|v01
+แพ้|förlora|v12
+เลือก|välja|v21
+ตกลง|komma överens, okej|
+จำ|komma ihåg|v23
+ลืม|glömma|v06b
+เชื่อ|tro, lita på|v21
+หวัง|hoppas|v01b
+สงสาร|tycka synd om|v02
+เห็น|se, få syn på|v09b
+ได้ยิน|höra|v24,v03
+แปล|översätta|v12
+ฝัน|drömma, dröm|v01b
+ว่าง|ledig, tom|v02
+ยุ่ง|upptagen|v07
+เต็ม|full|v09b
+หมด|slut, tom|
+เปล่า|tom, nej, bara|v26
+พร้อม|redo|v16
+พอ|tillräckligt|v16
+พอใจ|nöjd|v16,v25
+เหมาะ|passande|v15
+
+# Mat och dryck
+อาหาร|mat|v02,v02
+ข้าว|ris, mat|v02
+น้ำ|vatten|v23
+น้ำแข็ง|is|v23,v11b
+น้ำตาล|socker, brun|v23,v02
+นม|mjölk|
+กาแฟ|kaffe|v02,v12
+ชา|te|v02
+ไข่|ägg|v24
+ไก่|kyckling|v24
+หมู|gris, fläsk|v08
+เนื้อ|kött, nötkött|v21
+ปลา|fisk|v02
+กุ้ง|räka|v07
+ผัก|grönsak|v01b
+ผลไม้|frukt|v24
+กล้วย|banan|v22b
+ส้ม|apelsin|
+แตงโม|vattenmelon|v12,v14
+มะม่วง|mango|v01,v22b
+มะพร้าว|kokosnöt|v01,v02
+มะนาว|lime|v01,v02
+เกลือ|salt|v21
+พริก|chili|v03
+ขนม|godis, bakverk|
+ขนมปัง|bröd|v01b
+ซุป|soppa|v07
+ก๋วยเตี๋ยว|nudlar|v22b,v20
+ผัดไทย|pad thai|v01b,v24
+ต้มยำ|tom yum|v23
+อร่อย|gott|v16
+เผ็ด|stark (het)|v09b
+หวาน|söt|v02
+เปรี้ยว|sur|v20
+เค็ม|salt (smak)|v09b
+ขม|bitter|
+จืด|mild, smaklös|v06b
+ร้อน|varm, het|v16
+หนาว|kall (väder)|v02
+อุ่น|ljummen, varm|v07
+หิว|hungrig|v03
+อิ่ม|mätt|v03
+กลิ่น|lukt|v03
+หอม|doftande|v16
+เหม็น|illaluktande|v09b
+รส|smak|
+รสชาติ|smak|v02,v03
+จาน|tallrik|v02
+ถ้วย|kopp|v22b
+แก้ว|glas|v12
+ช้อน|sked|v16
+ส้อม|gaffel|v16
+มีด|kniv|v04
+ขวด|flaska|v22b
+ตะเกียบ|ätpinnar|v01,v20
+หม้อ|kruka, gryta|v16
+กระทะ|stekpanna|v01,v01
+
+# Hem och saker
+บ้าน|hus, hem|v02
+ห้อง|rum|v16
+ห้องน้ำ|toalett|v16,v23
+ห้องนอน|sovrum|v16,v16
+ประตู|dörr|v01,v08
+หน้าต่าง|fönster|v02,v02
+เตียง|säng|v20
+โต๊ะ|bord|v13
+เก้าอี้|stol|v26,v04
+ตู้|skåp|v08
+ตู้เย็น|kylskåp|v08,v09b
+หมอน|kudde|v16
+ผ้าห่ม|filt|v02
+ที่นอน|madrass|v04,v16
+ครัว|kök|v22
+บันได|trappa|v01b,v24
+ชั้น|våning, hylla|v01b
+กุญแจ|nyckel|v07,v12
+ร่ม|paraply|
+ถุง|påse|v07
+กล่อง|låda|v16
+กระเป๋า|väska|v01,v26
+สบู่|tvål|v08
+ยาสีฟัน|tandkräm|v02,v04,v01b
+ขยะ|sopor|v01
+สะอาด|ren|v01,v02
+สกปรก|smutsig|
+พัดลม|fläkt|v01b
+ทีวี|tv|v04,v04
+กล้อง|kamera|v16
+ไฟ|eld, lampa|v24
+ไฟฟ้า|el|v24,v02
+เครื่อง|maskin, apparat|v21
+มือถือ|mobil|v06,v06
+หนังสือ|bok|v01b,v06
+สมุด|anteckningsbok|v07
+ปากกา|penna|v02,v02
+ดินสอ|blyertspenna|v03,v16
+กระดาษ|papper|v01,v02
+รูป|bild|v08
+หนัง|film, skinn|v01b
+ข่าว|nyheter|v02
+ข้อความ|meddelande|v16,v02
+เกม|spel|v10
+เพลง|sång, låt|v10
+ดนตรี|musik|v04
+กีฬา|sport|v04,v02
+ฟุตบอล|fotboll|v07,v16
+ทีม|lag|v04
+คะแนน|poäng|v01,v12
+โชค|tur|v14
+ทอง|guld|v16
+เงิน|pengar, silver|v18b
+เหล็ก|järn|v09b
+ไม้|trä|v24
+กระจก|spegel, glas|v01
+ยาง|gummi|v02
+ผ้า|tyg|v02
+เสื้อผ้า|kläder|v21,v02
+เสื้อ|tröja, skjorta|v21
+กางเกง|byxor|v02,v10
+รองเท้า|skor|v16,v26
+หมวก|mössa, hatt|v22b
+แว่นตา|glasögon|v12,v02
+นาฬิกา|klocka, ur|v02,v03,v02
+แผนที่|karta|v12,v04
+ที่อยู่|adress|v04,v08
+ที่พัก|boende|v04,v01b
+ตั๋ว|biljett|v22
+ของ|sak, av|v16
+สิ่ง|sak (abstrakt)|v03
+เรื่อง|sak, historia|v21
+ปัญหา|problem|v01b,v02
+คำ|ord|v23
+ชื่อ|namn|v06
+เลข|nummer|v10
+ภาษา|språk|v02,v02
+ภาษาไทย|thailändska|v02,v02,v24
+
+# Pengar och handel
+ราคา|pris|v02,v02
+บาท|baht|v02
+ถูก|billig, rätt|v08
+แพง|dyr|v12
+ฟรี|gratis|v04
+ตลาด|marknad|v02
+ร้าน|butik, affär|v02
+ร้านอาหาร|restaurang|v02,v02,v02
+บริษัท|företag|v03,v01b
+ธุรกิจ|affärer|v07,v03
+รวย|rik|v22b
+
+# Platser och transport
+เมือง|stad|v21
+ประเทศ|land|v01,v10
+ประเทศไทย|Thailand|v01,v10,v24
+ไทย|thailändsk|v24
+สวีเดน|Sverige|v04,v10
+โลก|världen, jorden|v14
+ถนน|väg, gata|
+สะพาน|bro|v01,v02
+สวน|trädgård|v22b
+วัด|tempel|v01b
+โรงแรม|hotell|v14,v12
+โรงเรียน|skola|v14,v20
+โรงพยาบาล|sjukhus|v14,v02,v02
+ธนาคาร|bank|v02,v02
+สนามบิน|flygplats|v02,v03
+ตำรวจ|polis|v23,v22b
+รถ|bil, fordon|
+รถไฟ|tåg|v24
+รถบัส|buss|v01b
+เรือ|båt|v21
+เครื่องบิน|flygplan|v21,v03
+จักรยาน|cykel|v01b,v02
+ไฟแดง|rött ljus|v24,v12
+ไปเที่ยว|resa, åka ut och ha kul|v24,v20
+ตรงไป|rakt fram|v24
+
+# Natur och väder
+ทะเล|hav|v01,v10
+หาด|strand|v02
+ภูเขา|berg|v08,v26
+แม่น้ำ|flod|v12,v23
+ต้นไม้|träd|v24
+ดอกไม้|blomma|v16,v24
+ใบไม้|löv|v25,v24
+หญ้า|gräs|v02
+ฟ้า|himmel|v02
+ฝน|regn|
+ฝนตก|det regnar|
+ลม|vind|
+แดด|solsken|v12
+ดาว|stjärna|v02
+เมฆ|moln|v10
+หิมะ|snö|v03,v01
+ดิน|jord|v03
+หิน|sten|v03
+ทราย|sand|v02
+อากาศ|luft, väder|v02,v02
+สี|färg|v04
+แดง|röd|v12
+เขียว|grön|v20
+เหลือง|gul|v21
+น้ำเงิน|mörkblå|v23,v18b
+ขาว|vit|v02
+ดำ|svart|v23
+ชมพู|rosa|v08
+ม่วง|lila|v22b
+เทา|grå|v26
+
+# Djur
+หมา|hund|v02
+แมว|katt|v12
+นก|fågel|
+วัว|ko|v22
+ควาย|vattenbuffel|v02
+ช้าง|elefant|v02
+ม้า|häst|v02
+เป็ด|anka|v09b
+ลิง|apa|v03
+เสือ|tiger|v21
+งู|orm|v08
+หนู|mus, råtta|v08
+แมลง|insekt|v12
+ยุง|mygga|v07
+มด|myra|
+ผีเสื้อ|fjäril|v04,v21
+กบ|groda|
+ปู|krabba|v08
+หอย|snäcka, mussla|v16
+ผี|spöke|v04
+พระ|munk, Buddha|v01
+
+# Människor och familj
+คน|människa|
+ผู้ชาย|man|v08,v02
+ผู้หญิง|kvinna|v08,v03
+เด็ก|barn|v09b
+เพื่อน|vän|v21
+แฟน|pojkvän, flickvän|v12
+ครอบครัว|familj|v16,v22
+พ่อ|pappa|v16
+แม่|mamma|v12
+ลูก|barn (någons), frukt|v08
+พี่|äldre syskon|v04
+น้อง|yngre syskon|v16
+ปู่|farfar|v08
+ย่า|farmor|v02
+ตา|morfar, öga|v02
+ยาย|mormor|v02
+ลุง|farbror/morbror (äldre)|v07
+ป้า|faster/moster (äldre)|v02
+น้า|moster/morbror (yngre)|v02
+อา|faster/farbror (yngre)|v02
+หมอ|läkare|v16
+ครู|lärare|v08
+นักเรียน|elev|v01b,v20
+กลุ่ม|grupp|v07
+
+# Kroppen och hälsa
+ร่างกาย|kropp|v02,v02
+ตัว|kropp|v22
+หัว|huvud|v22
+หัวใจ|hjärta|v22,v25
+หู|öra|v08
+จมูก|näsa|v08
+ปาก|mun|v02
+ฟัน|tand|v01b
+ลิ้น|tunga|v03
+คอ|hals|v16
+ไหล่|axel|v24
+แขน|arm|v12
+มือ|hand|v06
+นิ้ว|finger|v03
+ท้อง|mage|v16
+ขา|ben (kroppsdel)|v02
+เท้า|fot|v26
+กระดูก|ben (skelett)|v01,v08
+เลือด|blod|v21
+ยา|medicin|v02
+หวัด|förkylning|v01b
+ไข้|feber|v24
+ไอ|hosta|v24
+จาม|nysa|v02
+เจ็บ|ha ont|v09b
+เจ็บคอ|halsont|v09b,v16
+ปวด|värk|v22b
+ปวดหัว|huvudvärk|v22b,v22
+ปวดท้อง|magont|v22b,v16
+ป่วย|sjuk|v22b
+โรค|sjukdom|v14
+สุขภาพ|hälsa|v07,v02
+แข็งแรง|stark, frisk|v11b,v12
+แรง|kraftig, stark|v12
+สบาย|må bra, bekväm|v02
+สบายดี|mår bra|v02,v04
+ง่วง|sömnig|v22b
+เหนื่อย|trött|v21
+
+# Känslor och egenskaper
+ดี|bra|v04
+เสีย|gå sönder, förlora|v20
+ผิด|fel|v03
+จริง|sant, på riktigt|v03
+ง่าย|lätt (enkel)|v02
+ยาก|svår|v02
+ใหญ่|stor|v25
+เล็ก|liten|v09b
+ยาว|lång|v02
+สั้น|kort|v01b
+สูง|hög, lång (person)|v08
+ต่ำ|låg|v23
+เตี้ย|kort (person)|v20
+อ้วน|tjock|v22b
+ผอม|mager|v16
+หนัก|tung|v01b
+เบา|lätt (vikt)|v26
+ใหม่|ny|v25
+เก่า|gammal (sak)|v26
+แก่|gammal (person)|v12
+สวย|vacker|v22b
+หล่อ|snygg (man)|v16
+น่ารัก|söt, gullig|v02,v01b
+น่ากลัว|läskig|v02,v22
+กลัว|vara rädd|v22
+สนุก|roligt|v07
+เบื่อ|uttråkad|v21
+ดีใจ|glad|v04,v25
+เสียใจ|ledsen|v20,v25
+โกรธ|arg|v14
+ห่วง|oroa sig|v22b
+เครียด|stressad|v20
+ตกใจ|bli chockad|v25
+ตื่นเต้น|spänd, upphetsad|v06b,v10
+เหงา|ensam (känsla)|v26
+เงียบ|tyst|v20
+ดัง|högljudd|v01b
+เสียง|röst, ljud|v20
+สุข|lycklig|v07
+ความรัก|kärlek|v02,v01b
+ความสุข|lycka|v02,v07
+เก่ง|duktig|v10
+อันตราย|farlig|v01b,v02
+ปลอดภัย|säker (trygg)|v16,v01b
