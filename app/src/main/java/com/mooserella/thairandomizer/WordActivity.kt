@@ -119,7 +119,7 @@ class WordActivity : Activity(), TextToSpeech.OnInitListener {
         poolView = text("", 14f, muted)
         col.addView(poolView, LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(8) })
         col.addView(
-            text("Orden använder bara bokstäverna i urvalet på första skärmen, men inte nödvändigtvis alla.", 12f, muted),
+            text("Orden använder bara bokstäverna i urvalet på första skärmen, men inte nödvändigtvis alla. Tonmarkörer styrs av kryssrutan där.", 12f, muted),
             LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(8) }
         )
 
@@ -151,7 +151,7 @@ class WordActivity : Activity(), TextToSpeech.OnInitListener {
     private fun loadMatches() {
         val cPool = Prefs.pool(this, "c")
         val vPool = Prefs.pool(this, "v")
-        matches = Words.matching(this, cPool, vPool)
+        matches = Words.matching(this, cPool, vPool, Prefs.wordTones(this))
         queue = ArrayDeque()
 
         countView.text = when (matches.size) {
@@ -161,7 +161,8 @@ class WordActivity : Activity(), TextToSpeech.OnInitListener {
         }
         val cs = Letters.of("c").filter { it.id in cPool }.joinToString(" ") { it.glyph }
         val vs = Letters.of("v").filter { it.id in vPool }.joinToString("  ") { it.glyph }
-        poolView.text = "Konsonanter: " + cs.ifEmpty { "–" } + "\nVokaler: " + vs.ifEmpty { "–" }
+        poolView.text = "Konsonanter: " + cs.ifEmpty { "–" } + "\nVokaler: " + vs.ifEmpty { "–" } +
+            "\nTonmarkörer: " + if (Prefs.wordTones(this)) "med" else "utan"
     }
 
     /** Takes the words in random order and starts over, in a new order, first when all have been shown. */

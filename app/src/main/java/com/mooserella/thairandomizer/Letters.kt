@@ -61,4 +61,21 @@ object Letters {
 
     /** All letters of a category: "c" for consonants, "v" for vowels. */
     fun of(cat: String): List<Letter> = if (cat == "v") Vowels.ALL else ALL
+
+    /**
+     * The 20 consonants most used in real Thai text, about 91 % of all consonants:
+     * น ร อ ก ม ง ย ว ล ท ด ค ส บ ห ต ป จ พ ช.
+     */
+    private val COMMON_C = setOf(
+        "c23", "c33", "c41", "c01", "c31", "c05", "c32", "c35", "c34", "c21",
+        "c18", "c03", "c38", "c24", "c39", "c19", "c25", "c06", "c28", "c08",
+    )
+
+    /** The 12 vowels to start with: อะ อา อิ อี อุ อู เอ แอ โอ ออ ไอ เอา. */
+    private val COMMON_V = setOf(
+        "v01", "v02", "v03", "v04", "v07", "v08", "v10", "v12", "v14", "v16", "v24", "v26",
+    )
+
+    /** Ids of the most used letters of a category, for the Vanligaste button. */
+    fun common(cat: String): Set<String> = if (cat == "v") COMMON_V else COMMON_C
 }

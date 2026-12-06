@@ -11,6 +11,7 @@ class WordEntry(
     val sv: String,
     val consonants: Set<String>,
     val vowels: Set<String>,
+    val hasTones: Boolean,
 )
 
 /**
@@ -19,7 +20,7 @@ class WordEntry(
  * what remains when the vowel signs and tone marks are taken away.
  */
 object Words {
-    /** Tone marks may always appear in a word, they are not part of the pool. */
+    /** The tone marks. They are not letters in the pool; a setting decides if words with them are used. */
     private const val TONES = "่้๊๋"
 
     /**
@@ -97,10 +98,21 @@ object Words {
         for (ch in rest) {
             consonants.add(CONSONANT_ID[ch] ?: return null)
         }
-        return WordEntry(thai, sv, consonants, vowels)
+        return WordEntry(thai, sv, consonants, vowels, thai.any { it in TONES })
     }
 
-    /** The words that use only letters from the two pools. They do not have to use all of them. */
-    fun matching(context: Context, consonantPool: Set<String>, vowelPool: Set<String>): List<WordEntry> =
-        all(context).filter { consonantPool.containsAll(it.consonants) && vowelPool.containsAll(it.vowels) }
+    /**
+     * The words that use only letters from the two pools. They do not have to use all of them.
+     * Words with tone marks are left out unless [withTones] is true.
+     */
+    fun matching(
+        context: Context,
+        consonantPool: Set<String>,
+        vowelPool: Set<String>,
+        withTones: Boolean,
+    ): List<WordEntry> =
+        all(context).filter {
+            (withTones || !it.hasTones) &&
+                consonantPool.containsAll(it.consonants) && vowelPool.containsAll(it.vowels)
+        }
 }

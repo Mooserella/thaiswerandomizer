@@ -16,6 +16,7 @@ import android.view.View
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.Button
+import android.widget.CheckBox
 import android.widget.GridLayout
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -190,6 +191,13 @@ class MainActivity : Activity() {
         col.addView(button("Träna ord med urvalet") {
             startActivity(Intent(this, WordActivity::class.java))
         }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
+        col.addView(CheckBox(this).apply {
+            text = "Med tonmarkörer i orden"
+            setTextColor(fg)
+            buttonTintList = ColorStateList.valueOf(accent)
+            isChecked = Prefs.wordTones(this@MainActivity)
+            setOnCheckedChangeListener { _, on -> Prefs.setWordTones(this@MainActivity, on) }
+        }, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(4) })
 
         // Pool
         poolTitle = text("", 13f, muted, true)
@@ -208,11 +216,9 @@ class MainActivity : Activity() {
         col.addView(grid, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
 
         val bulk = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        bulk.addView(button("Första 5") {
-            val p = activePool()
-            p.clear()
-            activeDim().clear()
-            p.addAll(Letters.of(cat).take(5).map { it.id })
+        bulk.addView(button("Vanligaste") {
+            // Adds the most used letters of this category and leaves the rest of the pool as it is.
+            activePool().addAll(Letters.common(cat))
             applyAndSave()
         })
         bulk.addView(View(this), LinearLayout.LayoutParams(dp(8), 1))

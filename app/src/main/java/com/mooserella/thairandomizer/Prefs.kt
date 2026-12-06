@@ -32,6 +32,10 @@ object Prefs {
     fun setDim(c: Context, cat: String, v: Set<String>) =
         sp(c).edit().putStringSet(dimKey(cat), HashSet(v)).apply()
 
+    /** Whether the word training also uses words with tone marks. Off by default, so words with them wait until you want them. */
+    fun wordTones(c: Context) = sp(c).getBoolean("wordTones", false)
+    fun setWordTones(c: Context, v: Boolean) = sp(c).edit().putBoolean("wordTones", v).apply()
+
     /** 0 = dimmed letters almost never come up, 100 = almost as often as the others. */
     fun dimLevel(c: Context) = sp(c).getInt("dimLevel", 50)
     fun setDimLevel(c: Context, v: Int) = sp(c).edit().putInt("dimLevel", v).apply()
